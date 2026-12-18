@@ -1,9 +1,9 @@
 const $ = (id) => document.getElementById(id);
-const views = ["overview","cpu","memory","deadlock","sync","quiz"];
+const views = ["overview","cpu","deadlock","sync","quiz"];
 function showView(name){
   views.forEach(v => $(v).classList.toggle("active", v===name));
   document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
-  const labels={overview:"Overview",cpu:"CPU Scheduling",memory:"Memory Management",deadlock:"Deadlock & Banker’s",sync:"Process Synchronization",quiz:"Knowledge Check"};
+  const labels={overview:"Overview",cpu:"CPU Scheduling",deadlock:"Deadlock & Banker’s",sync:"Process Synchronization",quiz:"Knowledge Check"};
   $("breadcrumb").textContent=labels[name];
   $("sidebar").classList.remove("open");
   window.scrollTo({top:0,behavior:"smooth"});
@@ -43,35 +43,13 @@ $("runCpu").addEventListener("click",async()=>{
   const d=await post("/api/cpu",{algorithm:$("cpuAlgorithm").value,quantum:$("quantum").value,processes});
   $("avgWt").textContent=d.avg_wt;$("avgTat").textContent=d.avg_tat;$("processCount").textContent=d.metrics.length;
   const total=d.gantt.reduce((s,x)=>s+x.end-x.start,0);
-  $("ganttChart").innerHTML=d.gantt.map((x,i)=>`<div class="gantt-block ${x.pid==="Idle"?"idle":""}" style="--grow:${x.end-x.start};flex-basis:${Math.max(5,(x.end-x.start)/total*100)}%" title="${x.pid}: ${x.start}–${x.end}">${x.pid}</div>`).join("");
+  $("ganttChart").innerHTML=d.gantt.map((x,i)=>`<div class="gantt-block ${x.pid==="Idle"?"idle":""}" style="--grow:${x.end-x.start};flex-basis:${Math.max(5,(x.end-x.start)/total*100)}%" title="${escapeHtml(x.pid)}: ${x.start}–${x.end}">${escapeHtml(x.pid)}</div>`).join("");
   const start=d.gantt[0]?.start??0,end=d.gantt[d.gantt.length-1]?.end??0;
   $("ganttTicks").innerHTML=`<span>${start}</span><span>${end} time units</span>`;
   $("cpuMetrics").innerHTML=d.metrics.map(x=>`<tr><td><b>${escapeHtml(x.pid)}</b></td><td>${x.at}</td><td>${x.bt}</td><td>${x.ct}</td><td>${x.tat}</td><td>${x.wt}</td></tr>`).join("");
   $("cpuSteps").innerHTML=d.gantt.map((x,i)=>`<div class="step-item"><div class="step-number">${i+1}</div><div><b>${escapeHtml(x.pid)} ${x.pid==="Idle"?"(CPU idle)": "executes"}</b><p>From time ${x.start} to ${x.end} · Duration: ${x.end-x.start} time units.</p></div></div>`).join("");
   $("cpuResults").classList.remove("hidden");$("cpuResults").scrollIntoView({behavior:"smooth",block:"start"});
  }catch(e){showError("cpuError",e.message)}
-});
-
-// Memory
-const memDescriptions={
- FIFO:["First In First Out (FIFO)","FIFO replaces the page that entered memory first, regardless of how recently it was used."],
- LRU:["Least Recently Used (LRU)","LRU replaces the page that has not been used for the longest time in the past."],
- OPTIMAL:["Optimal Page Replacement","Optimal replaces the page whose next use is farthest in the future. It gives the minimum possible faults when the future reference string is known."]
-};
-$("memAlgorithm").addEventListener("change",e=>{const d=memDescriptions[e.target.value];$("memConceptTitle").textContent=d[0];$("memConcept").textContent=d[1]});
-$("runMemory").addEventListener("click",async()=>{
- clearError("memoryError");
- try{
-  const d=await post("/api/memory",{algorithm:$("memAlgorithm").value,references:$("references").value,frames:$("frameCount").value});
-  $("pageFaults").textContent=d.faults;$("pageHits").textContent=d.hits;$("hitRatio").textContent=d.hit_ratio+"%";
-  const frameCount=Number($("frameCount").value);
-  let head="<thead><tr><th>Frame / Ref</th>"+d.trace.map(x=>`<th>${x.page}</th>`).join("")+"</tr></thead><tbody>";
-  for(let f=0;f<frameCount;f++)head+=`<tr><th>Frame ${f+1}</th>`+d.trace.map(x=>`<td>${x.frames[f]===undefined?"—":x.frames[f]}</td>`).join("")+"</tr>";
-  head+="<tr><th>Status</th>"+d.trace.map(x=>`<td class="${x.hit?"hit-cell":"fault-cell"}">${x.hit?"Hit":"Fault"}</td>`).join("")+"</tr></tbody>";
-  $("memoryTable").innerHTML=head;
-  $("memoryExplanation").innerHTML=d.trace.map((x,i)=>`<div class="step-item"><div class="step-number">${i+1}</div><div><b>Reference ${x.page}: ${x.hit?"Page hit":"Page fault"}</b><p>${x.hit?"The page is already loaded in memory.":(x.replaced===null?"A free frame is used.":`Page ${x.replaced} is replaced by page ${x.page}.`)} Frames: [${x.frames.join(", ")}]</p></div></div>`).join("");
-  $("memoryResults").classList.remove("hidden");$("memoryResults").scrollIntoView({behavior:"smooth",block:"start"});
- }catch(e){showError("memoryError",e.message)}
 });
 
 // Banker
