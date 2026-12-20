@@ -1,0 +1,56 @@
+{
+  "algorithm": "SRTF",
+  "avg_tat": 8.33,
+  "avg_wt": 3.0,
+  "gantt": [
+    {
+      "end": 1,
+      "pid": "P1",
+      "start": 0
+    },
+    {
+      "end": 4,
+      "pid": "P2",
+      "start": 1
+    },
+    {
+      "end": 8,
+      "pid": "P1",
+      "start": 4
+    },
+    {
+      "end": 16,
+      "pid": "P3",
+      "start": 8
+    }
+  ],
+  "metrics": [
+    {
+      "at": 0,
+      "bt": 5,
+      "ct": 8,
+      "pid": "P1",
+      "priority": 2,
+      "tat": 8,
+      "wt": 3
+    },
+    {
+      "at": 1,
+      "bt": 3,
+      "ct": 4,
+      "pid": "P2",
+      "priority": 1,
+      "tat": 3,
+      "wt": 0
+    },
+    {
+      "at": 2,
+      "bt": 8,
+      "ct": 16,
+      "pid": "P3",
+      "priority": 3,
+      "tat": 14,
+      "wt": 6
+    }
+  ]
+}

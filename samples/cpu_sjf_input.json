@@ -1,0 +1,24 @@
+{
+  "algorithm": "sjf",
+  "quantum": "2",
+  "processes": [
+    {
+      "pid": "P1",
+      "at": "0",
+      "bt": "5",
+      "priority": "2"
+    },
+    {
+      "pid": "P2",
+      "at": "1",
+      "bt": "3",
+      "priority": "1"
+    },
+    {
+      "pid": "P3",
+      "at": "2",
+      "bt": "8",
+      "priority": "3"
+    }
+  ]
+}

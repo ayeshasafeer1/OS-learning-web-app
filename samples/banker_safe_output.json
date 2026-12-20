@@ -1,0 +1,130 @@
+{
+  "message": "System is in a SAFE state.",
+  "need": [
+    [
+      7,
+      4,
+      3
+    ],
+    [
+      1,
+      2,
+      2
+    ],
+    [
+      6,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      4,
+      3,
+      1
+    ]
+  ],
+  "safe": true,
+  "sequence": [
+    "P1",
+    "P3",
+    "P4",
+    "P0",
+    "P2"
+  ],
+  "steps": [
+    {
+      "need": [
+        1,
+        2,
+        2
+      ],
+      "process": "P1",
+      "work_after": [
+        5,
+        3,
+        2
+      ],
+      "work_before": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "need": [
+        0,
+        1,
+        1
+      ],
+      "process": "P3",
+      "work_after": [
+        7,
+        4,
+        3
+      ],
+      "work_before": [
+        5,
+        3,
+        2
+      ]
+    },
+    {
+      "need": [
+        4,
+        3,
+        1
+      ],
+      "process": "P4",
+      "work_after": [
+        7,
+        4,
+        5
+      ],
+      "work_before": [
+        7,
+        4,
+        3
+      ]
+    },
+    {
+      "need": [
+        7,
+        4,
+        3
+      ],
+      "process": "P0",
+      "work_after": [
+        7,
+        5,
+        5
+      ],
+      "work_before": [
+        7,
+        4,
+        5
+      ]
+    },
+    {
+      "need": [
+        6,
+        0,
+        0
+      ],
+      "process": "P2",
+      "work_after": [
+        10,
+        5,
+        7
+      ],
+      "work_before": [
+        7,
+        5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "algorithm": "PRIORITY",
+  "avg_tat": 8.67,
+  "avg_wt": 3.33,
+  "gantt": [
+    {
+      "end": 5,
+      "pid": "P1",
+      "start": 0
+    },
+    {
+      "end": 8,
+      "pid": "P2",
+      "start": 5
+    },
+    {
+      "end": 16,
+      "pid": "P3",
+      "start": 8
+    }
+  ],
+  "metrics": [
+    {
+      "at": 0,
+      "bt": 5,
+      "ct": 5,
+      "pid": "P1",
+      "priority": 2,
+      "tat": 5,
+      "wt": 0
+    },
+    {
+      "at": 1,
+      "bt": 3,
+      "ct": 8,
+      "pid": "P2",
+      "priority": 1,
+      "tat": 7,
+      "wt": 4
+    },
+    {
+      "at": 2,
+      "bt": 8,
+      "ct": 16,
+      "pid": "P3",
+      "priority": 3,
+      "tat": 14,
+      "wt": 6
+    }
+  ]
+}

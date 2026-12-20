@@ -1,0 +1,76 @@
+{
+  "algorithm": "RR",
+  "avg_tat": 11.33,
+  "avg_wt": 6.0,
+  "gantt": [
+    {
+      "end": 2,
+      "pid": "P1",
+      "start": 0
+    },
+    {
+      "end": 4,
+      "pid": "P2",
+      "start": 2
+    },
+    {
+      "end": 6,
+      "pid": "P3",
+      "start": 4
+    },
+    {
+      "end": 8,
+      "pid": "P1",
+      "start": 6
+    },
+    {
+      "end": 9,
+      "pid": "P2",
+      "start": 8
+    },
+    {
+      "end": 11,
+      "pid": "P3",
+      "start": 9
+    },
+    {
+      "end": 12,
+      "pid": "P1",
+      "start": 11
+    },
+    {
+      "end": 16,
+      "pid": "P3",
+      "start": 12
+    }
+  ],
+  "metrics": [
+    {
+      "at": 0,
+      "bt": 5,
+      "ct": 12,
+      "pid": "P1",
+      "priority": 2,
+      "tat": 12,
+      "wt": 7
+    },
+    {
+      "at": 1,
+      "bt": 3,
+      "ct": 9,
+      "pid": "P2",
+      "priority": 1,
+      "tat": 8,
+      "wt": 5
+    },
+    {
+      "at": 2,
+      "bt": 8,
+      "ct": 16,
+      "pid": "P3",
+      "priority": 3,
+      "tat": 14,
+      "wt": 6
+    }
+  ]
+}

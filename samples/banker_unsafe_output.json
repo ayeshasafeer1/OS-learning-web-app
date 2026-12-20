@@ -1,0 +1,33 @@
+{
+  "message": "System is NOT in a safe state.",
+  "need": [
+    [
+      7,
+      4,
+      3
+    ],
+    [
+      1,
+      2,
+      2
+    ],
+    [
+      6,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      4,
+      3,
+      1
+    ]
+  ],
+  "safe": false,
+  "sequence": [],
+  "steps": []
+}
